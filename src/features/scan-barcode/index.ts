@@ -1,0 +1,1 @@
+export { ScanBarcode } from './ui/scan-barcode'

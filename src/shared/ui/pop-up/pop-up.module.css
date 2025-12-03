@@ -1,0 +1,24 @@
+@reference "#globals.css";
+
+.wrapper {
+    @apply relative inline-block;
+}
+
+.pop-up {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.2;
+    pointer-events: none;
+    user-select: none;
+    margin-bottom: 6px;
+    opacity: 0;
+    z-index: 1;
+}

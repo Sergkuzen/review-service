@@ -1,0 +1,1 @@
+export { createProductWithRating } from './lib/createProductWithRating'

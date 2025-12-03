@@ -1,0 +1,5 @@
+@reference "#globals.css";
+
+.badge {
+    @apply py-1.5 px-2.5 bg-neutral-300 rounded-full inline-flex items-center;
+}

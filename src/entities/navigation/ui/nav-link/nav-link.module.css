@@ -1,0 +1,24 @@
+@reference "#globals.css";
+
+.item {
+    @apply rounded-full px-[18px] lg:px-6 leading-[1.429];
+
+    padding-block: var(--form-el-spacing-lg);
+    color: var(--dark-color);
+
+    &.active {
+        background-color: --alpha(var(--primary-color) / 10%);
+    }
+
+    .label {
+        @apply relative z-10;
+    }
+
+    &:hover {
+        .label {
+            &:not(.active) {
+                color: var(--primary-color);
+            }
+        }
+    }
+}

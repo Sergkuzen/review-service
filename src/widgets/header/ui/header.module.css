@@ -1,0 +1,20 @@
+@reference "tailwindcss";
+
+.header {
+    @apply fixed left-0 w-full z-[1];
+
+    background-color: color-mix(in srgb, var(--background-color) 10%, transparent);
+    backdrop-filter: blur(10px);
+}
+.container {
+    @apply flex justify-between items-center gap-4 h-full;
+}
+.logo-wrapper {
+    @apply flex gap-3 items-center;
+}
+.nav-wrapper {
+    @apply grow hidden w-full md:flex md:w-full flex-auto justify-center;
+}
+.button-wrapper {
+    @apply flex gap-3;
+}

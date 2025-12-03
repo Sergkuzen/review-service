@@ -1,0 +1,82 @@
+@reference "tailwindcss";
+
+.input {
+    display: block;
+    width: 300px;
+    border-radius: var(--radius-xl);
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--secondary-color);
+    background-color: transparent;
+    padding-inline: calc(var(--form-el-spacing-md) * 1.5);
+    padding-block: var(--form-el-spacing-md);
+    font-size: var(--form-el-font-size-md);
+    line-height: var(--text-base--line-height);
+    outline-color: var(--secondary-color);
+
+    &.full-width {
+        width: 100%;
+    }
+
+    &::placeholder {
+        color: var(--secondary-color);
+    }
+
+    &.with-icon {
+        padding-left: 3rem !important;
+    }
+
+    &.lg {
+        padding-inline: calc(var(--form-el-spacing-xl) * 1.5);
+        padding-block: calc(var(--form-el-spacing-xl));
+        font-size: var(--form-el-font-size-lg);
+    }
+    &.md {
+        font-size: var(--form-el-font-size-md);
+    }
+    &.sm {
+        padding-inline: calc(var(--form-el-spacing-sm) * 1.5);
+        padding-block: var(--form-el-spacing-sm);
+        font-size: var(--form-el-font-size-sm);
+        /*@media (width < 40rem) {*/
+        /*    padding-block: 10px;*/
+        /*}*/
+    }
+    &.responsive-all {
+        @apply py-[var(--form-el-spacing-sm)] text-[length:var(--form-el-font-size-sm)];
+        @apply md:py-[var(--form-el-spacing-md)] md:text-[length:var(--form-el-font-size-md)];
+        @apply lg:py-[var(--form-el-spacing-lg)] lg:text-[length:var(--form-el-font-size-lg)];
+    }
+    &.responsive-sm-md {
+        @apply py-[var(--form-el-spacing-sm)] text-[length:var(--form-el-font-size-sm)];
+        @apply md:py-[var(--form-el-spacing-md)] md:text-[length:var(--form-el-font-size-md)];
+    }
+    &.responsive-md-lg {
+        @apply py-[var(--form-el-spacing-md)] text-[length:var(--form-el-font-size-md)];
+        @apply lg:py-[var(--form-el-spacing-lg)] lg:text-[length:var(--form-el-font-size-lg)];
+    }
+    &.responsive-sm-lg {
+        @apply py-[var(--form-el-spacing-sm)] text-[length:var(--form-el-font-size-sm)];
+        @apply lg:py-[var(--form-el-spacing-lg)] lg:text-[length:var(--form-el-font-size-lg)];
+    }
+}
+.wrapper {
+    position: relative;
+    max-width: 300px;
+    width: 100%;
+
+    &.full-width {
+        max-width: unset;
+    }
+
+    .input {
+        width: 100%;
+    }
+
+    .icon {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}

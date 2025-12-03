@@ -1,0 +1,320 @@
+@reference "#globals.css";
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: var(--radius-full);
+    background-color: transparent;
+    border-width: 1px;
+    border-color: transparent;
+    border-style: solid;
+    padding-inline: calc(var(--form-el-spacing-lg) * 2);
+    padding-block: var(--form-el-spacing-md);
+    text-align: center;
+    font-size: var(--form-el-font-size-md);
+    letter-spacing: 0.1px;
+
+    &.disabled {
+        pointer-events: none;
+        cursor: default;
+        opacity: 75%;
+    }
+
+    &.loading {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        justify-content: center;
+    }
+
+    &.lg {
+        padding-block: var(--form-el-spacing-lg);
+        font-size: var(--form-el-font-size-lg);
+    }
+    &.md {
+        font-size: var(--form-el-font-size-md);
+    }
+    &.sm {
+        padding-block: var(--form-el-spacing-sm);
+        font-size: var(--form-el-font-size-sm);
+    }
+    &.responsive-all {
+        @apply py-[var(--form-el-spacing-sm)] text-[length:var(--form-el-font-size-sm)];
+        @apply md:py-[var(--form-el-spacing-md)] md:text-[length:var(--form-el-font-size-md)];
+        @apply lg:py-[var(--form-el-spacing-lg)] lg:text-[length:var(--form-el-font-size-lg)];
+    }
+    &.responsive-sm-md {
+        @apply py-[var(--form-el-spacing-sm)] text-[length:var(--form-el-font-size-sm)];
+        @apply md:py-[var(--form-el-spacing-md)] md:text-[length:var(--form-el-font-size-md)];
+    }
+    &.responsive-md-lg {
+        @apply py-[var(--form-el-spacing-md)] text-[length:var(--form-el-font-size-md)];
+        @apply lg:py-[var(--form-el-spacing-lg)] lg:text-[length:var(--form-el-font-size-lg)];
+    }
+    &.responsive-sm-lg {
+        @apply py-[var(--form-el-spacing-sm)] text-[length:var(--form-el-font-size-sm)];
+        @apply lg:py-[var(--form-el-spacing-lg)] lg:text-[length:var(--form-el-font-size-lg)];
+    }
+
+    &.shadow {
+        box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
+    }
+    &.primary {
+        background-color: var(--primary-color);
+        &.filled {
+            color: var(--white-color);
+            &:hover {
+                @media (hover: hover) {
+                    background-color: var(--primary-hover-color);
+                }
+                @media (hover: none) {
+                    background-color: var(--primary-color);
+                }
+            }
+            &:focus, &:active{
+                background-color: var(--primary-hover-color);
+            }
+        }
+        &.outline {
+            color: var(--primary-color);
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            font-weight: 500;
+            &:hover {
+                @media (hover: hover) {
+                    color: var(--primary-color);
+                    background-color: color-mix(in oklab, var(--primary-color) 15%, white 85%);
+                }
+                @media (hover: none) {
+                    color: var(--primary-color);
+                    background-color: transparent;
+                }
+            }
+            &:focus, &:active{
+                color: var(--primary-color);
+                background-color: color-mix(in oklab, var(--primary-color) 15%, white 85%);
+            }
+        }
+    }
+    &.accent {
+        background-color: var(--accent-color);
+        &.filled {
+            color: var(--white-color);
+            &:hover {
+                @media (hover: hover) {
+                    background-color: var(--accent-hover-color);
+                }
+                @media (hover: none) {
+                    background-color: var(--accent-color);
+                }
+            }
+            &:focus, &:active{
+                background-color: var(--accent-hover-color);
+            }
+        }
+        &.outline {
+            color: var(--accent-color);
+            background-color: transparent;
+            border: 1px solid var(--accent-color);
+            &:hover {
+                @media (hover: hover) {
+                    color: var(--accent-color);
+                    background-color: color-mix(in oklab, var(--accent-color) 10%, transparent);
+                }
+                @media (hover: none) {
+                    color: var(--accent-color);
+                    background-color: transparent;
+                }
+            }
+            &:focus, &:active{
+                color: var(--accent-color);
+                background-color: color-mix(in oklab, var(--accent-color) 10%, transparent);
+            }
+        }
+    }
+    &.secondary {
+        background-color: var(--secondary-color);
+        &.filled {
+            color: var(--text-color);
+            &:hover {
+                @media (hover: hover) {
+                    background-color: var(--secondary-hover-color);
+                }
+                @media (hover: none) {
+                    background-color: var(--secondary-color);
+                }
+            }
+            &:focus, &:active {
+                background-color: var(--secondary-hover-color);
+            }
+        }
+        &.outline {
+            color: var(--secondary-color);
+            background-color: transparent;
+            border: 1px solid var(--secondary-color);
+            &:hover {
+                @media (hover: hover) {
+                    color: var(--secondary-color);
+                    background-color: color-mix(in oklab, var(--secondary-color) 10%, transparent);
+                }
+                @media (hover: none) {
+                    color: var(--secondary-color);
+                    background-color: transparent;
+                }
+            }
+            &:focus, &:active{
+                color: var(--secondary-color);
+                background-color: color-mix(in oklab, var(--secondary-color) 10%, transparent);
+            }
+        }
+    }
+    &.success {
+        background-color: var(--success-color);
+        &.filled {
+            color: var(--white-color);
+            &:hover {
+                @media (hover: hover) {
+                    background-color: var(--success-hover-color);
+                }
+                @media (hover: none) {
+                    background-color: var(--success-color);
+                }
+            }
+            &:focus, &:active {
+                background-color: var(--success-hover-color);
+            }
+        }
+        &.outline {
+            color: var(--success-color);
+            background-color: transparent;
+            border: 1px solid var(--success-color);
+            &:hover {
+                @media (hover: hover) {
+                    color: var(--success-color);
+                    background-color: color-mix(in oklab, var(--success-color) 10%, transparent);
+                }
+                @media (hover: none) {
+                    color: var(--success-color);
+                    background-color: transparent;
+                }
+            }
+            &:focus, &:active{
+                color: var(--success-color);
+                background-color: color-mix(in oklab, var(--success-color) 10%, transparent);
+            }
+        }
+    }
+    &.warning {
+        background-color: var(--warning-color);
+        &.filled {
+            color: var(--text-color);
+            &:hover {
+                @media (hover: hover) {
+                    background-color: var(--warning-hover-color);
+                }
+                @media (hover: none) {
+                    background-color: var(--warning-color);
+                }
+            }
+            &:focus {
+                background-color: var(--warning-hover-color);
+            }
+            &:active {
+                background-color: var(--warning-hover-color);
+            }
+        }
+        &.outline {
+            color: var(--warning-color);
+            background-color: transparent;
+            border: 1px solid var(--warning-color);
+            &:hover {
+                @media (hover: hover) {
+                    color: var(--warning-color);
+                    background-color: color-mix(in oklab, var(--warning-color) 10%, transparent);
+                }
+                @media (hover: none) {
+                    color: var(--warning-color);
+                    background-color: transparent;
+                }
+            }
+            &:focus, &:active{
+                color: var(--warning-color);
+                background-color: color-mix(in oklab, var(--warning-color) 10%, transparent);
+            }
+        }
+    }
+    &.danger {
+        background-color: var(--danger-color);
+        &.filled {
+            color: var(--white-color);
+            &:hover {
+                @media (hover: hover) {
+                    background-color: var(--danger-hover-color);
+                }
+                @media (hover: none) {
+                    background-color: var(--danger-color);
+                }
+            }
+            &:focus, &:active {
+                background-color: var(--danger-hover-color);
+            }
+        }
+        &.outline {
+            color: var(--danger-color);
+            background-color: transparent;
+            border: 1px solid var(--danger-color);
+            &:hover {
+                @media (hover: hover) {
+                    color: var(--danger-color);
+                    background-color: color-mix(in oklab, var(--danger-color) 10%, transparent);
+                }
+                @media (hover: none) {
+                    color: var(--danger-color);
+                    background-color: transparent;
+                }
+            }
+            &:focus, &:active{
+                color: var(--danger-color);
+                background-color: color-mix(in oklab, var(--danger-color) 10%, transparent);
+            }
+        }
+    }
+    &.info {
+        &.filled {
+            background-color: var(--info-color);
+            color: var(--white-color);
+            &:hover {
+                @media (hover: hover) {
+                    background-color: var(--info-hover-color);
+                }
+                @media (hover: none) {
+                    background-color: var(--info-color);
+                }
+            }
+            &:focus, &:active {
+                background-color: var(--info-hover-color);
+            }
+        }
+        &.outline {
+            color: var(--info-color);
+            background-color: transparent;
+            border: 1px solid var(--info-color);
+            &:hover {
+                @media (hover: hover) {
+                    color: var(--info-color);
+                    background-color: color-mix(in oklab, var(--info-color) 10%, transparent);
+                }
+                @media (hover: none) {
+                    color: var(--info-color);
+                    background-color: transparent;
+                }
+            }
+            &:focus, &:active{
+                color: var(--info-color);
+                background-color: color-mix(in oklab, var(--info-color) 10%, transparent);
+            }
+        }
+    }
+}

@@ -1,0 +1,1 @@
+export { RecommendRate } from './recommend-rate'

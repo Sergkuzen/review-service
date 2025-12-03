@@ -1,0 +1,1 @@
+export { SearchPage as default, generateMetadata } from '@/pages/search'

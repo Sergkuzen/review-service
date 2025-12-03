@@ -1,0 +1,7 @@
+@reference "tailwindcss";
+
+.nav {
+    @apply relative justify-center flex p-0 bg-neutral-200 rounded-full;
+
+    box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.2);
+}

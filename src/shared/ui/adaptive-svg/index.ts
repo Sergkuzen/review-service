@@ -1,0 +1,1 @@
+export { AdaptiveSvg } from './adaptive-svg'

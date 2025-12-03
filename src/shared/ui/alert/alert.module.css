@@ -1,0 +1,45 @@
+@reference "#globals.css";
+
+.alert {
+    @apply flex gap-3 items-start py-4 text-white rounded-xl;
+
+    &.sm { @apply px-2 text-sm; }
+    &.md { @apply px-3 text-base; }
+    &.lg { @apply px-4 text-lg; }
+
+    &.responsive {
+        &.sm {
+            @apply px-2 text-xs;
+            @apply sm:px-3 sm:text-base;
+            @apply md:px-4;
+            @apply lg:px-5;
+        }
+
+        &.md {
+            @apply px-3 text-base;
+            @apply sm:px-4;
+            @apply md:px-5;
+            @apply lg:px-6;
+        }
+
+        &.lg {
+            @apply px-4 text-lg;
+            @apply sm:px-5;
+            @apply md:px-6;
+            @apply lg:px-8;
+        }
+    }
+
+    &.secondary {
+        @apply bg-secondary;
+    }
+    &.primary {
+        @apply bg-primary;
+    }
+    &.success {
+        @apply bg-success;
+    }
+    &.danger {
+        @apply bg-danger;
+    }
+}

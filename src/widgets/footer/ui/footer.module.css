@@ -1,0 +1,14 @@
+@reference "tailwindcss";
+
+.navigation-fixed {
+    @apply fixed bottom-3 w-full md:static md:hidden;
+
+    .navigation {
+        background-color: color-mix(in srgb, var(--color-neutral-200) 10%, transparent);
+        backdrop-filter: blur(10px);
+    }
+}
+
+.footer {
+    @apply pb-[var(--main-padding-top)] md:pb-4;
+}

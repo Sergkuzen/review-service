@@ -1,0 +1,24 @@
+@reference "#globals.css";
+
+.modal-wrapper {
+    @apply fixed left-0 top-0 h-full w-full z-50 bg-black/40 backdrop-blur-sm p-2 opacity-0;
+}
+.modal {
+    @apply bg-white w-full h-full max-w-screen-md rounded-2xl shadow-xl p-4 mx-auto overflow-auto;
+}
+.header {
+    @apply relative;
+}
+.close-action-wrapper {
+    @apply absolute -right-1 -top-1 cursor-pointer;
+
+    .close-icon {
+        @apply w-7 h-7 md:w-8 md:h-8 text-dark/90;
+    }
+
+    &:hover {
+        .close-icon {
+            @apply opacity-80;
+        }
+    }
+}

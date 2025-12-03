@@ -1,0 +1,46 @@
+@reference "#globals.css";
+
+.text {
+    @apply relative text-secondary;
+
+    transition: color 0.1s ease-in-out;
+
+    &.success {
+        @apply text-success;
+    }
+    &.warning {
+        @apply text-warning;
+    }
+    &.danger {
+        @apply text-danger;
+    }
+
+    &.fallback {
+        @apply inline-block rounded-lg;
+
+        &::before {
+            @apply bg-skeleton;
+
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: inherit;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.6) 50%,
+                    rgba(255, 255, 255, 0) 100%
+            );
+            animation: skeleton-shimmer 1.2s infinite;
+            z-index: 2;
+            border-radius: inherit;
+        }
+    }
+}

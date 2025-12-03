@@ -1,0 +1,43 @@
+{
+  "name": "site",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "dev:https": "next dev --turbopack --experimental-https",
+    "build": "next build --turbopack",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@svgr/webpack": "^8.1.0",
+    "@zxing/library": "^0.21.3",
+    "axios": "^1.13.1",
+    "axios-cache-interceptor": "^1.8.3",
+    "clsx": "^2.1.1",
+    "gsap": "^3.13.0",
+    "luxon": "^3.7.2",
+    "next": "15.5.6",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-icons": "^5.5.0",
+    "react-intersection-observer": "^10.0.0",
+    "react-zxing": "^2.1.0",
+    "typed.js": "^2.1.0",
+    "use-count-up": "^3.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/luxon": "^3.7.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/typed.js": "^2.0.9",
+    "eruda": "^3.4.3",
+    "tailwindcss": "4",
+    "typescript": "^5"
+  },
+  "imports": {
+    "#globals.css": "./src/app/styles/globals.css"
+  }
+}

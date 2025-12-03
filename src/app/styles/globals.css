@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+    --color-success: #1b950e;
+    --color-warning: #978300;
+    --color-danger: #df2e2e;
+    --color-info: #0a76a4;
+
+    --color-primary-100: #CCE5FF;
+    --color-primary-200: #92CCFF;
+    --color-primary-300: #0098E9;
+    --color-primary-400: #007EC0;
+    --color-primary-500: #006397;
+    --color-primary-600: #003E5F;
+    --color-primary-700: #001927;
+    --color-primary-800: #001927;
+    --color-primary-900: #001D31;
+    --color-primary: var(--color-primary-500);
+
+    --color-neutral-100: #F1F4F9;
+    --color-neutral-200: #EBEEF3;
+    --color-neutral-300: #E6E8EE;
+    --color-neutral-400: #E2E2E5;
+    --color-neutral-500: #D7DADF;
+    --color-neutral-600: #C2C7CE;
+    --color-neutral-700: #72787E;
+    --color-neutral-800: #42474E;
+    --color-neutral-900: #1A1C1E;
+    --color-neutral: var(--color-neutral-500);
+
+    --color-accent: #f42121;
+    --color-secondary: #72787e;
+    --color-light: #fafafa;
+    --color-dark: #171717;
+
+    --color-skeleton: theme('colors.gray.200');
+
+    /* Font sizes */
+    --text-tiny: 0.625rem;
+    --text-tiny--line-height: 1.5rem;
+    --text-tiny--letter-spacing: 0.125rem;
+    --text-tiny--font-weight: 500;
+
+    /* Status colors */
+    --success-color: var(--color-success);
+    --success-hover-color: color-mix(in srgb, var(--color-success) 90%, white 10%);
+    --warning-color: var(--color-warning);
+    --warning-hover-color: color-mix(in srgb, var(--color-warning) 90%, white 10%);
+    --danger-color: var(--color-danger);
+    --danger-hover-color: color-mix(in srgb, var(--color-danger) 90%, white 10%);
+    --info-color: var(--color-info);
+    --info-hover-color: color-mix(in srgb, var(--color-info) 90%, white 10%);
+    /* Brand colors */
+    --primary-color: var(--color-primary-500);
+    --primary-hover-color: color-mix(in srgb, var(--color-primary-500) 90%, white 10%);
+    --accent-color: var(--color-accent);
+    --accent-hover-color: color-mix(in srgb, var(--color-accent) 90%, white 10%);
+    --secondary-color: var(--color-secondary);
+    --secondary-hover-color: color-mix(in srgb, var(--color-secondary) 90%, white 10%);
+    /* Neutral colors */
+    --light-color: var(--color-light);
+    --light-hover-color: color-mix(in srgb, var(--color-light) 90%, white 10%);
+    --dark-color: var(--color-dark);
+    --dark-hover-color: color-mix(in srgb, var(--color-dark) 90%, white 10%);
+    --neutral-color: var(--color-neutral);
+    --neutral-hover-color: color-mix(in srgb, var(--color-neutral) 90%, white 10%);
+
+    --white-color: #fafafa;
+    --black-color: #171717;
+    --text-color: var(--black-color);
+    --background-color: var(--white-color);
+
+    --form-el-font-size-sm: 14px;
+    --form-el-font-size-md: 16px;
+    --form-el-font-size-lg: 18px;
+
+    --form-el-spacing-xs: calc(var(--spacing) * 1.5);
+    --form-el-spacing-sm: calc(var(--spacing) * 2);
+    --form-el-spacing-md: calc(var(--spacing) * 2.5);
+    --form-el-spacing-lg: calc(var(--spacing) * 3);
+    --form-el-spacing-xl: calc(var(--spacing) * 3.5);
+
+    --radius-full: 9999px;
+
+    --header-height: 4.5rem;
+    --main-padding-top: calc(var(--header-height) * 1.25);
+    --main-padding-bottom: var(--header-height);
+
+    @keyframes skeleton-shimmer {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(100%);
+        }
+    }
+}
+
+@layer base {
+    body {
+        height: 100vh;
+    }
+    body {
+        color: var(--text-color);
+        background-color: var(--background-color);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+
+        .layout-wrapper {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: var(--header-height);
+        }
+
+        main {
+            flex: 1;
+            padding-top: var(--main-padding-top);
+            padding-bottom: var(--main-padding-top);
+        }
+    }
+}
+
+@layer components {}
+
+/*  Block radius  */
+@utility rounded-full { border-radius: --value(--radius-full); }
+/*  Padding  */
+@utility p-* { padding: --value(--spacing-*); }
+@utility px-* { padding-inline: --value(--spacing-*); }
+@utility py-* { padding-block: --value(--spacing-*); }
+/*  Margin  */
+@utility m-* { margin: --value(--spacing-*); }
+@utility mx-* { margin-inline: --value(--spacing-*); }
+@utility my-* { margin-block: --value(--spacing-*); }
